@@ -1,6 +1,16 @@
 spring:
   application:
     name: auth-service
+  r2dbc:
+    url: ${AUTH_DB_URL:r2dbc:postgresql://localhost:5432/auth_db}
+    username: ${AUTH_DB_USERNAME:auth_app}
+    password: ${AUTH_DB_PASSWORD}
 
 server:
   port: 8081
+
+auth:
+  jwt:
+    issuer: ${AUTH_JWT_ISSUER:auth-service}
+    access-token-ttl: ${AUTH_JWT_ACCESS_TOKEN_TTL:PT15M}
+    secret: ${AUTH_JWT_SECRET}
